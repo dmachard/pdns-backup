@@ -1,5 +1,5 @@
 aiomysql==0.3.2
 python-dotenv==1.2.4
-pyyaml==6.0.3
-boto3==1.43.121
+pyyaml==6.0.4
+boto3==1.44.13
 prometheus-client==0.26.0
