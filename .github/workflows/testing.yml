@@ -24,12 +24,14 @@ jobs:
 
     - name: Run Python tests
       run: |
-        sudo python --version
-        sudo python -m pip install -r requirements.txt
-        sudo python -m unittest -v tests.test_config
-        sudo python -m unittest -v tests.test_parser
-        sudo python -m unittest -v tests.test_export_file
-        sudo python -m unittest -v tests.test_export_metrics
+        python --version
+        python -m venv .venv
+        .venv/bin/python -m pip install --upgrade pip
+        .venv/bin/python -m pip install -r requirements.txt
+        .venv/bin/python -m unittest -v tests.test_config
+        .venv/bin/python -m unittest -v tests.test_parser
+        .venv/bin/python -m unittest -v tests.test_export_file
+        .venv/bin/python -m unittest -v tests.test_export_metrics
 
   integration:
     runs-on: ubuntu-26.04
@@ -72,8 +74,10 @@ jobs:
       - name: Run Python tests 
         run: |
           python --version
-          sudo python -m pip install -r requirements.txt 
-          sudo python -m unittest tests.test_import -v
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m unittest tests.test_import -v
 
       - name: Check zone format
         run: |
